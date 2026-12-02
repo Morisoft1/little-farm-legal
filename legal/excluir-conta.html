@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Excluir conta | Little Farm</title>
+  <link rel="stylesheet" href="conta.css">
+</head>
+<body>
+  <main>
+    <p class="brand">Little Farm</p>
+    <h1>Excluir conta e dados do jogo</h1>
+    <p>Entre com a mesma conta do Facebook que você usa no Little Farm. Você poderá conferir o perfil e confirmar a exclusão.</p>
+    <p>No jogo, abra <strong>Perfil → Conta → Excluir conta</strong>. A exclusão pelo jogo também reinicia a fazenda no aparelho em uso.</p>
+    <p>A exclusão é permanente e termina quando o servidor confirma a operação. Ela apaga a conta e a fazenda na nuvem, o perfil, as amizades e os registros associados. A conta do Facebook continua disponível. A exclusão pela web remove os dados da nuvem. Para apagar uma cópia que ainda esteja salva em um aparelho, limpe os dados do Little Farm nas configurações do Android.</p>
+    <p>Cópias de segurança podem permanecer pelo período de retenção configurado no provedor. Outros jogadores podem conservar registros de colheitas já recebidas, sem o nome da conta excluída.</p>
+    <button id="login" disabled>Entrar com Facebook</button>
+    <form id="delete" hidden>
+      <p>Perfil conectado: <strong id="profile"></strong></p>
+      <label><input type="checkbox" id="confirm" required>
+        Quero excluir permanentemente esta conta do Little Farm.</label>
+      <button type="submit">Excluir minha conta</button>
+    </form>
+    <p id="status" role="status"></p>
+    <p>Se não conseguir entrar, <a data-contact href="mailto:morisoft.dev@gmail.com">escreva para morisoft.dev@gmail.com</a> para solicitar a exclusão. A Morisoft poderá pedir informações para confirmar que você é o titular da conta.</p>
+    <a href="privacidade.html">Política de privacidade</a>
+  </main>
+  <script type="module" src="conta.js"></script>
+</body>
+</html>
