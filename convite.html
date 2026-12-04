@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Convite | Little Farm</title>
+  <link rel="stylesheet" href="legal/conta.css">
+</head>
+<body>
+  <main>
+    <h1>Convite do Little Farm</h1>
+    <p id="status">Abra o jogo para adicionar seu amigo.</p>
+    <p><a id="open" hidden>Abrir Little Farm</a></p>
+    <p><a id="install" href="https://play.google.com/store/apps/details?id=com.morisoft.littlefarm">Ver Little Farm na Google Play</a></p>
+    <p>Se precisar instalar ou atualizar o jogo, volte a este convite depois.</p>
+  </main>
+  <script>
+    const codes = new URLSearchParams(location.search).getAll('friend');
+    if (codes.length === 1 && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(codes[0])) {
+      const code = encodeURIComponent(codes[0].toLowerCase());
+      const app = 'com.morisoft.littlefarm://convite?friend=' + code;
+      const open = document.getElementById('open');
+      open.href = app;
+      open.hidden = false;
+      if (/Android/i.test(navigator.userAgent)) location.assign(app);
+    } else {
+      document.getElementById('status').textContent = 'Este convite é inválido.';
+    }
+  </script>
+</body>
+</html>
