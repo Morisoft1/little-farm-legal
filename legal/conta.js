@@ -58,14 +58,15 @@ async function initializeDeletion() {
       sessionStorage.setItem(verifierKey, verifier);
       const url = new URL('/auth/v1/authorize', supabaseUrl);
       url.search = new URLSearchParams({
-        provider: 'facebook',
+        provider: 'google',
+        prompt: 'select_account',
         redirect_to: callback.href,
         code_challenge: base64Url(new Uint8Array(digest)),
         code_challenge_method: 's256',
       });
       location.assign(url);
     } catch {
-      status.textContent = 'Não foi possível abrir o Facebook. Tente novamente.';
+      status.textContent = 'Não foi possível abrir o Google. Tente novamente.';
       login.disabled = false;
     }
   });
